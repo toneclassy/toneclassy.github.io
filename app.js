@@ -495,3 +495,36 @@
   setTimeout(showNext, 1800);
   setInterval(showNext, 7500);
 })();
+
+// ===== HERO AUTO-SLIDER =====
+(function () {
+  var slider = document.getElementById('heroSlider');
+  var dotsWrap = document.getElementById('heroDots');
+  if (!slider || !dotsWrap) return;
+  var slides = Array.from(slider.querySelectorAll('.hero-slide'));
+  if (!slides.length) return;
+  var current = 0;
+  dotsWrap.innerHTML = slides.map(function (_, i) {
+    return '<button type="button" aria-label="Ảnh ' + (i + 1) + '"' + (i === 0 ? ' class="active"' : '') + '></button>';
+  }).join('');
+  var dots = Array.from(dotsWrap.querySelectorAll('button'));
+  function go(idx) {
+    current = (idx + slides.length) % slides.length;
+    slides.forEach(function (s, i) { s.classList.toggle('active', i === current); });
+    dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
+  }
+  dots.forEach(function (d, i) {
+    d.addEventListener('click', function () { go(i); });
+  });
+  setInterval(function () { go(current + 1); }, 3600);
+})();
+
+// ===== FAQ ACCORDION =====
+(function () {
+  document.querySelectorAll('.faq-item .faq-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.faq-item');
+      item.classList.toggle('open');
+    });
+  });
+})();
