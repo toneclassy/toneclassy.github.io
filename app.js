@@ -528,3 +528,17 @@
     });
   });
 })();
+
+// ===== SEE MORE REVIEWS TOGGLE =====
+(function () {
+  var btn = document.getElementById('seeMoreReviews');
+  if (!btn) return;
+  var expanded = false;
+  btn.addEventListener('click', function () {
+    expanded = !expanded;
+    document.querySelectorAll('.review-extra').forEach(function (card) {
+      card.hidden = !expanded;
+    });
+    btn.textContent = expanded ? 'Thu gọn ‹' : 'Xem thêm ›';
+  });
+})();

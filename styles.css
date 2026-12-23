@@ -1032,3 +1032,31 @@ body { background: var(--cream); color: var(--ink); }
   .hero-slider-card { max-width: 100%; }
   .trusted-logos { gap: 12px 24px; font-size: 18px; }
 }
+
+/* ===== REAL PHOTO AVATARS & SEE MORE REVIEWS ===== */
+.rc-avatar { overflow: hidden; padding: 0; border: 2px solid var(--border); }
+.rc-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.reviews-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 0 2px;
+}
+.reviews-header strong { font-size: 18px; color: var(--burgundy); }
+.rh-score { font-size: 14px; font-weight: 700; color: var(--ink); }
+.rh-stars { color: #f59e0b; letter-spacing: 2px; margin-left: 4px; }
+.see-more-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--burgundy);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.see-more-btn:hover { background: var(--burgundy); color: #fff; border-color: var(--burgundy); }
+.review-extra[hidden] { display: none !important; }
