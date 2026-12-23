@@ -419,3 +419,58 @@
   renderProducts('all');
   syncVariants();
 })();
+
+// ===== LIVE COUNTDOWN TIMER =====
+(function () {
+  var hEl = document.getElementById('cdH');
+  var mEl = document.getElementById('cdM');
+  var sEl = document.getElementById('cdS');
+  if (!hEl || !mEl || !sEl) return;
+  var totalSec = 2 * 3600 + 45 * 60 + 30;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  setInterval(function () {
+    totalSec = totalSec > 0 ? totalSec - 1 : 2 * 3600 + 45 * 60;
+    hEl.textContent = pad(Math.floor(totalSec / 3600));
+    mEl.textContent = pad(Math.floor((totalSec % 3600) / 60));
+    sEl.textContent = pad(totalSec % 60);
+  }, 1000);
+})();
+
+// ===== SCROLL REVEAL ANIMATION =====
+(function () {
+  var targets = document.querySelectorAll('.section-head, .product-card, .lookbook-card, .size-card, .feedback-card, .rating-summary, .order-form');
+  if (!('IntersectionObserver' in window)) return;
+  targets.forEach(function (el) { el.classList.add('reveal'); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  targets.forEach(function (el) { io.observe(el); });
+})();
+
+// ===== SOCIAL PROOF TOAST NOTIFICATIONS =====
+(function () {
+  var toast = document.getElementById('orderToast');
+  if (!toast) return;
+  var fakeOrders = [
+    ['Chị Minh Anh (Hà Nội)', 'Quần Jean Cạp Cao QJ01', '2 phút trước'],
+    ['Chị Thu Hương (TP.HCM)', 'Áo Vest Công Sở AV01', '4 phút trước'],
+    ['Chị Lan Phương (Đà Nẵng)', 'Quần Vải Xếp Ly QV01', '5 phút trước'],
+    ['Chị Ngọc Bích (Hải Phòng)', 'Set Sơ Mi SM01 + Jean QJ01', '7 phút trước'],
+    ['Chị Thanh Tâm (Cần Thơ)', 'Chân Váy Tuyết Mưa CV01', '9 phút trước']
+  ];
+  var idx = 0;
+  function showNext() {
+    var o = fakeOrders[idx % fakeOrders.length];
+    toast.innerHTML = '<strong>' + o[0] + '</strong> vừa đặt <span>' + o[1] + '</span><small>✓ Đã xác nhận • ' + o[2] + '</small>';
+    toast.classList.add('show');
+    setTimeout(function () { toast.classList.remove('show'); }, 4200);
+    idx++;
+  }
+  setTimeout(showNext, 3500);
+  setInterval(showNext, 11000);
+})();

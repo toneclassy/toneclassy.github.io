@@ -46,13 +46,23 @@
   </script>
 </head>
 <body>
-  <!-- ANNOUNCEMENT BAR -->
-  <div class="announce-bar">
-    <span>MIỄN PHÍ GIAO HÀNG QUẦN JEAN QJ01</span>
-    <span class="dot">•</span>
-    <span>KIỂM TRA HÀNG TRƯỚC KHI THANH TOÁN</span>
-    <span class="dot">•</span>
-    <span>HỖ TRỢ ĐỔI SIZE LINH HOẠT</span>
+  <!-- ANNOUNCEMENT MARQUEE BAR -->
+  <div class="announce-bar marquee-wrap">
+    <div class="marquee-track">
+      <span>🔥 FLASH SALE HÔM NAY — FREESHIP QUẦN JEAN QJ01</span>
+      <span class="dot">•</span>
+      <span>🔍 ĐƯỢC KIỂM TRA HÀNG TRƯỚC KHI THANH TOÁN</span>
+      <span class="dot">•</span>
+      <span>↺ HỖ TRỢ ĐỔI SIZE TRONG 7 NGÀY</span>
+      <span class="dot">•</span>
+      <span>✂️ CẮT GẤU MIỄN PHÍ — BẢO HÀNH 12 THÁNG</span>
+      <span class="dot">•</span>
+      <span>🔥 FLASH SALE HÔM NAY — FREESHIP QUẦN JEAN QJ01</span>
+      <span class="dot">•</span>
+      <span>🔍 ĐƯỢC KIỂM TRA HÀNG TRƯỚC KHI THANH TOÁN</span>
+      <span class="dot">•</span>
+      <span>↺ HỖ TRỢ ĐỔI SIZE TRONG 7 NGÀY</span>
+    </div>
   </div>
 
   <!-- HEADER -->
@@ -97,8 +107,18 @@
             Thiết kế tối giản, chất liệu tuyển chọn và đường may sắc nét — tôn dáng tự tin từ văn phòng đến những buổi gặp gỡ cuối tuần.
           </p>
           <div class="hero-actions">
-            <a href="#products" class="btn btn-primary">Khám phá bộ sưu tập</a>
-            <a href="#order" class="btn btn-outline">Đặt hàng ngay</a>
+            <a href="#order" class="btn btn-primary btn-pulse btn-shimmer">ĐẶT HÀNG NGAY 🔥</a>
+            <a href="#products" class="btn btn-outline">Xem bộ sưu tập</a>
+          </div>
+          <div class="flash-box">
+            <span class="flash-label">⏰ Ưu đãi kết thúc sau:</span>
+            <div class="countdown" id="countdown">
+              <span><b id="cdH">02</b><small>Giờ</small></span>
+              <i>:</i>
+              <span><b id="cdM">45</b><small>Phút</small></span>
+              <i>:</i>
+              <span><b id="cdS">30</b><small>Giây</small></span>
+            </div>
           </div>
           <div class="hero-stats">
             <div><strong>5</strong><span>Thiết kế chủ đạo</span></div>
@@ -227,6 +247,19 @@
           <p class="eyebrow">KHÁCH HÀNG ĐÁNH GIÁ</p>
           <h2>Feedback thực tế</h2>
           <p class="section-sub">Hàng nghìn khách hàng công sở tin chọn T-One Classy mỗi tháng.</p>
+        </div>
+
+        <div class="rating-summary">
+          <div class="rating-score">
+            <strong>4.9<span>/5</span></strong>
+            <div class="stars">★★★★★</div>
+            <small>2.467 đánh giá đã mua</small>
+          </div>
+          <div class="rating-bars">
+            <div><span>5★</span><div class="bar"><i style="width:92%"></i></div><span>92%</span></div>
+            <div><span>4★</span><div class="bar"><i style="width:6%"></i></div><span>6%</span></div>
+            <div><span>3★</span><div class="bar"><i style="width:2%"></i></div><span>2%</span></div>
+          </div>
         </div>
 
         <div class="feedback-grid">
@@ -382,6 +415,18 @@
       <button type="button" class="btn btn-primary" id="stClose">Đóng</button>
     </div>
   </div>
+
+  <!-- STICKY BOTTOM ORDER BAR (MOBILE) -->
+  <div class="sticky-cta">
+    <div>
+      <strong>T-One Classy</strong>
+      <span>Từ 290.000đ • Đồng kiểm</span>
+    </div>
+    <a href="#order" class="btn btn-primary btn-pulse">ĐẶT NGAY</a>
+  </div>
+
+  <!-- SOCIAL PROOF TOAST -->
+  <div class="order-toast" id="orderToast" aria-live="polite"></div>
 
   <!-- FLOATING MUSIC BUTTON -->
   <button type="button" id="musicBtn" class="music-btn" title="Bật/Tắt nhạc nền" aria-label="Bật/Tắt nhạc nền">🔇</button>
