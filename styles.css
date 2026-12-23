@@ -1694,3 +1694,18 @@ body {
 }
 .announce-bar.marquee-wrap { background: #260609 !important; }
 .site-header, .pain-section, .pillars-strip { background: #5a2629 !important; }
+
+/* Fix Sidebar footer "ĐẶT HÀNG NHANH" button hover text visibility */
+.sb-footer a.btn.sb-link {
+  padding: 12px 24px !important;
+  border: 1.5px solid var(--burgundy) !important;
+  color: var(--burgundy) !important;
+  background: transparent !important;
+  text-align: center;
+}
+.sb-footer a.btn.sb-link:hover {
+  background: var(--burgundy) !important;
+  color: #ffffff !important;
+  border-color: var(--burgundy) !important;
+  padding-left: 24px !important;
+}
