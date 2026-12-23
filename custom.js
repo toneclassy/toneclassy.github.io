@@ -280,24 +280,48 @@
       let activeIdx = slides.findIndex(function (s) { return s.classList.contains('active'); });
       if (activeIdx < 0) activeIdx = 0;
 
+      // Gỡ class lazy để ảnh ở slide 1-4 luôn hiển thị ngay lập tức
+      slides.forEach(function (s) { s.classList.remove('lazy'); });
+      thumbs.forEach(function (t) { t.classList.remove('lazy'); });
+
       function setActive(newIdx) {
         activeIdx = (newIdx + slides.length) % slides.length;
         slides.forEach(function (s, i) {
-          s.classList.toggle('active', i === activeIdx);
-          s.style.opacity = i === activeIdx ? '1' : '0';
-          s.style.pointerEvents = i === activeIdx ? 'auto' : 'none';
-          s.style.zIndex = i === activeIdx ? '2' : '1';
-          s.style.transition = 'opacity 0.28s ease';
+          s.classList.remove('lazy');
+          const isAct = i === activeIdx;
+          s.classList.toggle('active', isAct);
+          s.style.display = isAct ? 'block' : 'none';
+          s.style.opacity = isAct ? '1' : '0';
+          s.style.transform = 'translate3d(0,0,0)';
+          s.style.pointerEvents = isAct ? 'auto' : 'none';
+          s.style.zIndex = isAct ? '2' : '1';
         });
         thumbs.forEach(function (t, i) {
-          t.classList.toggle('active', i === activeIdx);
-          t.style.outline = i === activeIdx ? '2px solid #111827' : 'none';
+          t.classList.remove('lazy');
+          const isAct = i === activeIdx;
+          t.classList.toggle('active', isAct);
+          t.style.outline = isAct ? '2px solid #111827' : 'none';
           t.style.outlineOffset = '-2px';
         });
         if (thumbs[activeIdx]) {
           thumbs[activeIdx].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
         }
       }
+
+      // Hỗ trợ vuốt trái/phải trên điện thoại (touch swipe)
+      const viewBox = gallery.querySelector('.gallery-view') || gallery;
+      let touchStartX = 0;
+      viewBox.addEventListener('touchstart', function (e) {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      viewBox.addEventListener('touchend', function (e) {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 35) {
+          playTapSound();
+          if (diff < 0) setActive(activeIdx + 1);
+          else setActive(activeIdx - 1);
+        }
+      }, { passive: true });
 
       setActive(activeIdx);
 
