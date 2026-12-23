@@ -303,8 +303,10 @@
       ' <span class="pc-discount">' + pmProduct.discount + '</span>';
     document.getElementById('pmPromo').textContent = pmProduct.promo;
     document.getElementById('pmMaterial').textContent = pmProduct.material;
-    document.getElementById('pmDesc').textContent = pmProduct.description;
-    document.getElementById('pmSizeInfo').textContent = pmProduct.sizeInfo;
+    const pmDescEl = document.getElementById('pmDesc');
+    if (pmDescEl) pmDescEl.textContent = pmProduct.description;
+    const pmSizeEl = document.getElementById('pmSizeInfo');
+    if (pmSizeEl) pmSizeEl.textContent = pmProduct.sizeInfo;
 
     const thumbs = document.getElementById('pmThumbs');
     thumbs.innerHTML = pmProduct.images.map(function (src, i) {
@@ -541,4 +543,409 @@
     });
     btn.textContent = expanded ? 'Thu gọn ‹' : 'Xem thêm ›';
   });
+})();
+
+// =========================================================================
+// HYBRID UPGRADE: SIDEBAR DRAWER, SHOPPING BAG DRAWER & IVY CARD SWATCHES
+// =========================================================================
+(function () {
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbygH-mMf1Jk67Dn_3PQkvFL9RrRP4bRjbNFODhK8MMk4PjC2szlNNb86MnXpxdlR4QJ/exec';
+
+  const HEX_MAP = {
+    'Xanh than': '#1f2a44',
+    'Be nâu': '#a88f79',
+    'Be chanh': '#d8cfad',
+    'Xám': '#808285',
+    'Đen': '#1e1c1c',
+    'Be': '#cbb59c',
+    'Sọc kẻ trắng kem': '#e9e2d6'
+  };
+
+  const IMG_BY_COLOR = {
+    'AV01|Be nâu': './media/AV01/01_be-nau.jpg',
+    'AV01|Be chanh': './media/AV01/02_be-chanh.jpg',
+    'AV01|Xám': './media/AV01/03_xam.jpg',
+    'AV01|Đen': './media/AV01/can-chat_01_xam.jpg',
+    'AV01|Xanh than': './media/AV01/can-chat_03_be-nau.jpg'
+  };
+
+  const CATALOG = [
+    { code: 'QJ01', name: 'Quần Jean Cạp Cao Ống Suông', category: 'Quần Jean', price: 450000, old: 590000, disc: '-24%', colors: ['Xanh than'], sizes: ['S bé', 'S', 'M bé', 'M', 'L bé', 'L', 'XL', '2XL'], img: './media/QJ01/01_mau.jpg' },
+    { code: 'AV01', name: 'Áo Vest Công Sở T-One Classy', category: 'Áo Vest', price: 650000, old: 890000, disc: '-27%', colors: ['Be nâu', 'Be chanh', 'Xám', 'Đen', 'Xanh than'], sizes: ['S', 'M', 'L'], img: './media/AV01/01_be-nau.jpg' },
+    { code: 'QV01', name: 'Quần Vải Ống Suông Xếp Ly Công Sở', category: 'Quần vải', price: 390000, old: 520000, disc: '-25%', colors: ['Đen', 'Be'], sizes: ['S', 'M', 'L', 'XL'], img: './media/QV01/qv01_01.jpeg' },
+    { code: 'SM01', name: 'Áo Sơ Mi Linen Sọc Kẻ', category: 'Áo sơ mi', price: 390000, old: 520000, disc: '-25%', colors: ['Sọc kẻ trắng kem'], sizes: ['Freesize (<65kg)'], img: './media/SM01/sm01_01.jpg' },
+    { code: 'CV01', name: 'Chân Váy Xoè Tuyết Mưa Lót Lụa', category: 'Chân váy', price: 290000, old: 390000, disc: '-26%', colors: ['Đen', 'Xám'], sizes: ['XS', 'S', 'M', 'L'], img: './media/CV01/cv01_01.jpeg' }
+  ];
+
+  const fmtVnd = (n) => Number(n || 0).toLocaleString('vi-VN') + 'đ';
+  let bag = [];
+  let wish = new Set();
+  try {
+    bag = JSON.parse(localStorage.getItem('tc_hybrid_bag') || '[]');
+    wish = new Set(JSON.parse(localStorage.getItem('tc_hybrid_wish') || '[]'));
+  } catch (_) {}
+
+  // Silent cart toast notification
+  let cartToastEl = document.getElementById('pcCartToast');
+  if (!cartToastEl) {
+    cartToastEl = document.createElement('div');
+    cartToastEl.id = 'pcCartToast';
+    cartToastEl.className = 'pc-cart-toast';
+    cartToastEl.setAttribute('role', 'status');
+    cartToastEl.setAttribute('aria-live', 'polite');
+    document.body.appendChild(cartToastEl);
+  }
+  function showCartToast(msg) {
+    cartToastEl.textContent = msg;
+    cartToastEl.classList.add('show');
+    clearTimeout(showCartToast._t);
+    showCartToast._t = setTimeout(() => cartToastEl.classList.remove('show'), 2400);
+  }
+
+  // Sidebar open/close
+  const sb = document.getElementById('sidebarDrawer');
+  const sbBg = document.getElementById('sidebarBackdrop');
+  function openSb() {
+    sb.classList.add('open'); sbBg.classList.add('open');
+    sb.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('tc-overlay-open');
+  }
+  function closeSb() {
+    sb.classList.remove('open'); sbBg.classList.remove('open');
+    sb.setAttribute('aria-hidden', 'true');
+    if (!bagEl.classList.contains('open')) document.body.classList.remove('tc-overlay-open');
+  }
+  document.getElementById('menuToggle')?.addEventListener('click', openSb);
+  document.getElementById('closeSidebarBtn')?.addEventListener('click', closeSb);
+  sbBg?.addEventListener('click', closeSb);
+
+  // Sidebar links & category filter
+  document.querySelectorAll('.sb-link').forEach((a) => {
+    a.addEventListener('click', () => {
+      closeSb();
+      const cat = a.dataset.sbCat;
+      if (cat) {
+        const fBtn = document.querySelector(`.filter-btn[data-cat="${cat}"]`);
+        if (fBtn) fBtn.click();
+      }
+    });
+  });
+
+  // Sidebar search
+  const sbInput = document.getElementById('sbSearchInput');
+  const sbList = document.getElementById('sbSearchList');
+  sbInput?.addEventListener('input', () => {
+    const q = sbInput.value.trim().toLowerCase();
+    if (!q) { sbList.innerHTML = ''; return; }
+    const hits = CATALOG.filter((p) => (p.name + ' ' + p.code + ' ' + p.category).toLowerCase().includes(q));
+    sbList.innerHTML = hits.length
+      ? hits.map((p) => `<div class="sb-hit" data-code="${p.code}"><img src="${p.img}" alt=""><div><strong>${p.name}</strong><small>${fmtVnd(p.price)}</small></div></div>`).join('')
+      : '<small style="color:#6f4e50;">Không tìm thấy sản phẩm</small>';
+    sbList.querySelectorAll('.sb-hit').forEach((h) => {
+      h.addEventListener('click', () => {
+        closeSb();
+        document.querySelector(`.btn-detail[data-code="${h.dataset.code}"]`)?.click();
+      });
+    });
+  });
+
+  // Shopping Bag open/close & render
+  const bagEl = document.getElementById('bagDrawer');
+  const bagBg = document.getElementById('bagBackdrop');
+  function updateBadges() {
+    const qty = bag.reduce((s, x) => s + x.qty, 0);
+    ['hdrBagCount', 'drawerBagCount', 'sbBagCount'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = qty;
+    });
+    localStorage.setItem('tc_hybrid_bag', JSON.stringify(bag));
+  }
+  function openBag() {
+    closeSb(); renderBag();
+    bagEl.classList.add('open'); bagBg.classList.add('open');
+    bagEl.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('tc-overlay-open');
+  }
+  function closeBag() {
+    bagEl.classList.remove('open'); bagBg.classList.remove('open');
+    bagEl.setAttribute('aria-hidden', 'true');
+    if (!sb.classList.contains('open')) document.body.classList.remove('tc-overlay-open');
+  }
+  document.getElementById('bagOpenBtn')?.addEventListener('click', openBag);
+  document.getElementById('sbOpenBagBtn')?.addEventListener('click', openBag);
+  document.getElementById('closeBagBtn')?.addEventListener('click', closeBag);
+  bagBg?.addEventListener('click', closeBag);
+
+  function addItem(code, color, size, shouldOpenPopup) {
+    const p = CATALOG.find((x) => x.code === code);
+    if (!p) return;
+    const c = color || p.colors[0];
+    const s = size || p.sizes[0];
+    const img = IMG_BY_COLOR[`${code}|${c}`] || p.img;
+    const key = `${code}|${c}|${s}`;
+    const found = bag.find((x) => x.key === key);
+    if (found) found.qty += 1;
+    else bag.push({ key, code, name: p.name, price: p.price, img, color: c, size: s, qty: 1 });
+    updateBadges();
+    if (shouldOpenPopup) {
+      openBag();
+    } else {
+      showCartToast(`✓ Đã thêm ${p.name} (${c}) vào giỏ hàng`);
+    }
+  }
+
+  function renderBag() {
+    updateBadges();
+    const wrap = document.getElementById('bagItemsWrap');
+    if (!bag.length) {
+      wrap.innerHTML = '<p class="bag-empty">Giỏ hàng của chị đang trống. Bấm biểu tượng túi hoặc "Thêm giỏ" trên sản phẩm nhé!</p>';
+      document.getElementById('bagSubtotal').textContent = '0đ';
+      return;
+    }
+    let sum = 0;
+    wrap.innerHTML = bag.map((it, i) => {
+      sum += it.price * it.qty;
+      return `
+        <div class="b-row">
+          <img src="${it.img}" alt="${it.name}">
+          <div>
+            <h5>${it.name}</h5>
+            <small>${it.color} / ${it.size} • ${fmtVnd(it.price)}</small>
+            <div class="b-qty">
+              <button type="button" data-i="${i}" data-d="-1">−</button>
+              <span>${it.qty}</span>
+              <button type="button" data-i="${i}" data-d="1">+</button>
+            </div>
+          </div>
+          <button type="button" class="b-del" data-i="${i}" aria-label="Xoá">×</button>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('bagSubtotal').textContent = fmtVnd(sum);
+    wrap.querySelectorAll('.b-qty button').forEach((b) => {
+      b.addEventListener('click', () => {
+        const it = bag[Number(b.dataset.i)];
+        it.qty += Number(b.dataset.d);
+        if (it.qty <= 0) bag.splice(Number(b.dataset.i), 1);
+        renderBag();
+      });
+    });
+    wrap.querySelectorAll('.b-del').forEach((b) => {
+      b.addEventListener('click', () => { bag.splice(Number(b.dataset.i), 1); renderBag(); });
+    });
+  }
+
+  // Bag checkout -> Google Sheets KHÁCH ONL
+  document.getElementById('bagCheckoutForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!bag.length) return showCartToast('⚠ Giỏ hàng đang trống — chị thêm sản phẩm trước nhé!');
+    const fullName = document.getElementById('bcName').value.trim();
+    const phone = document.getElementById('bcPhone').value.trim().replace(/\s+/g, '');
+    const address = document.getElementById('bcAddress').value.trim();
+    const note = document.getElementById('bcNote').value.trim();
+    if (!fullName) return showCartToast('⚠ Vui lòng nhập họ và tên người nhận.');
+    if (!/^0\d{8,10}$/.test(phone)) return showCartToast('⚠ Vui lòng nhập SĐT Việt Nam hợp lệ.');
+    if (!address) return showCartToast('⚠ Vui lòng nhập địa chỉ nhận hàng.');
+
+    const total = bag.reduce((s, x) => s + x.price * x.qty, 0);
+    const payload = {
+      timestamp: new Date().toLocaleString('vi-VN'),
+      full_name: fullName,
+      phone_number: phone,
+      address,
+      combo: bag.map((x) => `${x.code} x${x.qty}`).join(', ') + ` (${fmtVnd(total)})`,
+      size: bag.map((x) => x.size).join(', '),
+      color: bag.map((x) => x.color).join(', '),
+      note,
+      page_url: window.location.href
+    };
+    const btn = document.getElementById('bcSubmitBtn');
+    btn.disabled = true; btn.textContent = 'ĐANG GỬI ĐƠN...';
+    fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(() => {
+        btn.disabled = false; btn.textContent = 'HOÀN TẤT ĐẶT HÀNG';
+        bag = []; renderBag(); e.target.reset(); closeBag();
+        document.getElementById('stIcon').textContent = '✅';
+        document.getElementById('stTitle').textContent = 'Đặt hàng thành công!';
+        document.getElementById('stMsg').textContent = `Cảm ơn chị ${fullName} đã tin chọn T-One Classy! 💕\nĐơn hàng ${payload.combo} đã được ghi nhận.\nShop sẽ gọi số ${phone} xác nhận & giao miễn phí tận nơi ạ.`;
+        document.getElementById('statusModal').classList.add('open');
+      })
+      .catch(() => { btn.disabled = false; btn.textContent = 'HOÀN TẤT ĐẶT HÀNG'; });
+  });
+
+  // Enhance existing rendered product cards with IVY swatches + heart + sale circle + add-to-bag
+  function enhanceCards() {
+    document.querySelectorAll('#productGrid .product-card').forEach((card) => {
+      if (card.dataset.ivyEnhanced) return;
+      card.dataset.ivyEnhanced = '1';
+      const detailBtn = card.querySelector('.btn-detail');
+      const code = detailBtn?.dataset.code;
+      const p = CATALOG.find((x) => x.code === code);
+      if (!p) return;
+
+      // Top-right circular discount badge
+      const imgWrap = card.querySelector('.pc-img-wrap');
+      if (imgWrap && !imgWrap.querySelector('.pc-sale-circle')) {
+        const badge = document.createElement('span');
+        badge.className = 'pc-sale-circle';
+        badge.textContent = p.disc;
+        imgWrap.appendChild(badge);
+      }
+
+      // Color swatches + wishlist heart row
+      const body = card.querySelector('.pc-body');
+      const title = body?.querySelector('.pc-title');
+      if (body && title) {
+        const row = document.createElement('div');
+        row.className = 'pc-swatch-row';
+        row.innerHTML =
+          `<div class="pc-swatches">${p.colors.map((c, i) => `<button type="button" class="pc-swatch ${i === 0 ? 'checked' : ''}" data-color="${c}" style="background:${HEX_MAP[c] || '#ccc'}" title="${c}"></button>`).join('')}</div>` +
+          `<button type="button" class="pc-wish ${wish.has(code) ? 'liked' : ''}" aria-label="Yêu thích"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>`;
+        body.insertBefore(row, title);
+
+        row.querySelectorAll('.pc-swatch').forEach((sw) => {
+          sw.addEventListener('click', (e) => {
+            e.stopPropagation();
+            row.querySelectorAll('.pc-swatch').forEach((x) => x.classList.remove('checked'));
+            sw.classList.add('checked');
+            const img = card.querySelector('.pc-img-wrap img');
+            const mapped = IMG_BY_COLOR[`${code}|${sw.dataset.color}`];
+            if (img && mapped) img.src = mapped;
+          });
+        });
+        row.querySelector('.pc-wish').addEventListener('click', (e) => {
+          const btn = e.currentTarget;
+          if (wish.has(code)) wish.delete(code); else wish.add(code);
+          btn.classList.toggle('liked', wish.has(code));
+          localStorage.setItem('tc_hybrid_wish', JSON.stringify(Array.from(wish)));
+        });
+      }
+
+      // Actions: Chi tiết | + Giỏ hàng (silent toast) | Mua ngay (opens centered popup)
+      const actions = card.querySelector('.pc-actions');
+      const buyBtn = card.querySelector('.btn-buy');
+      if (actions && buyBtn) {
+        actions.classList.add('three-btns');
+        buyBtn.className = 'btn btn-outline pc-bag-btn';
+        buyBtn.textContent = '+ Giỏ hàng';
+        const cartClone = buyBtn.cloneNode(true);
+        buyBtn.parentNode.replaceChild(cartClone, buyBtn);
+        cartClone.addEventListener('click', () => {
+          const color = card.querySelector('.pc-swatch.checked')?.dataset.color || p.colors[0];
+          addItem(code, color, p.sizes[0], false);
+        });
+
+        const buyNowBtn = document.createElement('button');
+        buyNowBtn.type = 'button';
+        buyNowBtn.className = 'btn btn-primary pc-buy-now-btn';
+        buyNowBtn.textContent = 'MUA NGAY';
+        buyNowBtn.addEventListener('click', () => {
+          const color = card.querySelector('.pc-swatch.checked')?.dataset.color || p.colors[0];
+          addItem(code, color, p.sizes[0], true);
+        });
+        actions.appendChild(buyNowBtn);
+      }
+    });
+  }
+
+  // Re-run enhance whenever filter tabs re-render productGrid
+  const grid = document.getElementById('productGrid');
+  if (grid) {
+    enhanceCards();
+    new MutationObserver(enhanceCards).observe(grid, { childList: true });
+  }
+  updateBadges();
+})();
+
+// =========================================================================
+// POPUP CHI TIẾT SẢN PHẨM KIỂU ẢNH 2 (CHỌN MÀU/SIZE + THÊM GIỎ / MUA NGAY)
+// =========================================================================
+(function () {
+  const modal = document.getElementById('productModal');
+  if (!modal) return;
+  const colorWrap = document.getElementById('pmColorChips');
+  const sizeWrap = document.getElementById('pmSizeChips');
+  const addBtn = document.getElementById('pmAddCartBtn');
+  const buyBtn = document.getElementById('pmOrderBtn');
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbygH-mMf1Jk67Dn_3PQkvFL9RrRP4bRjbNFODhK8MMk4PjC2szlNNb86MnXpxdlR4QJ/exec';
+
+  const CATALOG = [
+    { code: 'QJ01', name: 'Quần Jean Cạp Cao Ống Suông', price: 450000, colors: ['Xanh than'], sizes: ['S bé', 'S', 'M bé', 'M', 'L bé', 'L', 'XL', '2XL'], img: './media/QJ01/01_mau.jpg' },
+    { code: 'AV01', name: 'Áo Vest Công Sở T-One Classy', price: 650000, colors: ['Be nâu', 'Be chanh', 'Xám', 'Đen', 'Xanh than'], sizes: ['S', 'M', 'L'], img: './media/AV01/01_be-nau.jpg' },
+    { code: 'QV01', name: 'Quần Vải Ống Suông Xếp Ly Công Sở', price: 390000, colors: ['Đen', 'Be'], sizes: ['S', 'M', 'L', 'XL'], img: './media/QV01/qv01_01.jpeg' },
+    { code: 'SM01', name: 'Áo Sơ Mi Linen Sọc Kẻ', price: 390000, colors: ['Sọc kẻ trắng kem'], sizes: ['Freesize (<65kg)'], img: './media/SM01/sm01_01.jpg' },
+    { code: 'CV01', name: 'Chân Váy Xoè Tuyết Mưa Lót Lụa', price: 290000, colors: ['Đen', 'Xám'], sizes: ['XS', 'S', 'M', 'L'], img: './media/CV01/cv01_01.jpeg' }
+  ];
+
+  let activeCode = '';
+  let pickedColor = '';
+  let pickedSize = '';
+
+  function syncModalChips() {
+    const codeText = (document.getElementById('pmCode')?.textContent || '').split(' ')[0].trim();
+    const p = CATALOG.find((x) => x.code === codeText);
+    if (!p) return;
+    activeCode = p.code;
+    pickedColor = p.colors[0];
+    pickedSize = p.sizes[0];
+    if (colorWrap) {
+      colorWrap.innerHTML = p.colors.map((c, i) => `<button type="button" class="pm-chip ${i === 0 ? 'active' : ''}" data-v="${c}">${c}</button>`).join('');
+      colorWrap.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', () => {
+          colorWrap.querySelectorAll('button').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          pickedColor = b.dataset.v;
+        });
+      });
+    }
+    if (sizeWrap) {
+      sizeWrap.innerHTML = p.sizes.map((s, i) => `<button type="button" class="pm-chip ${i === 0 ? 'active' : ''}" data-v="${s}">${s}</button>`).join('');
+      sizeWrap.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', () => {
+          sizeWrap.querySelectorAll('button').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          pickedSize = b.dataset.v;
+        });
+      });
+    }
+  }
+
+  new MutationObserver(() => {
+    if (modal.classList.contains('open')) syncModalChips();
+  }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+
+  function addSelected(openPopup) {
+    const p = CATALOG.find((x) => x.code === activeCode);
+    if (!p) return;
+    let bag = [];
+    try { bag = JSON.parse(localStorage.getItem('tc_hybrid_bag') || '[]'); } catch (_) {}
+    const key = `${p.code}|${pickedColor}|${pickedSize}`;
+    const existing = bag.find((x) => x.key === key);
+    if (existing) existing.qty += 1;
+    else bag.push({ key, code: p.code, name: p.name, price: p.price, img: p.img, color: pickedColor, size: pickedSize, qty: 1 });
+    localStorage.setItem('tc_hybrid_bag', JSON.stringify(bag));
+    const qty = bag.reduce((s, x) => s + x.qty, 0);
+    ['hdrBagCount', 'drawerBagCount', 'sbBagCount'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = qty;
+    });
+    modal.classList.remove('open');
+    if (openPopup) {
+      document.getElementById('bagOpenBtn')?.click();
+    } else {
+      const t = document.getElementById('pcCartToast');
+      if (t) {
+        t.textContent = `✓ Đã thêm ${p.name} (${pickedColor} / ${pickedSize}) vào giỏ hàng`;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2400);
+      }
+    }
+  }
+
+  addBtn?.addEventListener('click', () => addSelected(false));
+  if (buyBtn) {
+    const clone = buyBtn.cloneNode(true);
+    buyBtn.parentNode.replaceChild(clone, buyBtn);
+    clone.addEventListener('click', () => addSelected(true));
+  }
 })();
