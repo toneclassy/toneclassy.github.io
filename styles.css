@@ -1,15 +1,15 @@
 :root {
-  --bg: #faf8f5;
-  --bg-alt: #f2ede6;
+  --bg: #ffffff;
+  --bg-alt: #fff5f5;
   --surface: #ffffff;
-  --ink: #1e1b18;
-  --ink-soft: #5c5349;
-  --accent: #8b6f4e;
-  --accent-dark: #6c5439;
-  --border: #e5ddd2;
+  --ink: #1f1414;
+  --ink-soft: #5f4b4b;
+  --accent: #c81e1e;
+  --accent-dark: #9b1c1c;
+  --border: #f1dada;
   --radius: 14px;
-  --shadow: 0 10px 30px rgba(30, 27, 24, 0.07);
-  --shadow-lg: 0 18px 48px rgba(30, 27, 24, 0.14);
+  --shadow: 0 10px 30px rgba(185, 28, 28, 0.08);
+  --shadow-lg: 0 18px 48px rgba(185, 28, 28, 0.16);
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 }
@@ -39,9 +39,10 @@ button, input, select, textarea { font-family: inherit; }
 
 /* ANNOUNCEMENT BAR */
 .announce-bar {
-  background: var(--ink);
-  color: #f4efe8;
+  background: var(--accent);
+  color: #ffffff;
   font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 9px 12px;
@@ -96,7 +97,7 @@ button, input, select, textarea { font-family: inherit; }
 .main-nav .nav-cta {
   padding: 9px 18px;
   border-radius: 99px;
-  background: var(--ink);
+  background: var(--accent);
   color: #fff;
 }
 .main-nav .nav-cta:hover { background: var(--accent-dark); color: #fff; }
@@ -158,10 +159,10 @@ button, input, select, textarea { font-family: inherit; }
   transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .btn:active { transform: scale(0.97); }
-.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary { background: var(--accent); color: #fff; }
 .btn-primary:hover { background: var(--accent-dark); }
-.btn-outline { background: transparent; color: var(--ink); border-color: var(--ink); }
-.btn-outline:hover { background: var(--ink); color: #fff; }
+.btn-outline { background: transparent; color: var(--accent); border-color: var(--accent); }
+.btn-outline:hover { background: var(--accent); color: #fff; }
 .btn-full { width: 100%; }
 
 /* HERO */
@@ -284,7 +285,7 @@ button, input, select, textarea { font-family: inherit; }
   transition: all 0.2s;
 }
 .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
-.filter-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* PRODUCT GRID */
 .product-grid {
@@ -315,10 +316,10 @@ button, input, select, textarea { font-family: inherit; }
   position: absolute;
   top: 12px;
   left: 12px;
-  background: rgba(30, 27, 24, 0.86);
+  background: var(--accent);
   color: #fff;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.08em;
   padding: 4px 10px;
   border-radius: 99px;
