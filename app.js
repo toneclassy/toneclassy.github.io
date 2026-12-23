@@ -11,8 +11,10 @@
       name: 'Quần Jean Cạp Cao Ống Suông',
       category: 'Quần Jean',
       price: 450000,
-      badge: 'FREESHIP',
-      promo: '450.000đ • Miễn phí giao hàng • Hỗ trợ cắt gấu miễn phí',
+      oldPrice: 590000,
+      discount: '-24%',
+      badge: 'FREESHIP -24%',
+      promo: '450.000đ (Giá gốc 590.000đ) • Miễn phí giao hàng toàn quốc • Cắt gấu miễn phí',
       colors: ['Xanh than'],
       sizes: ['S bé', 'S', 'M bé', 'M', 'L bé', 'L', 'XL', '2XL'],
       material: 'Chất jean 90% cotton mặc mềm thoải mái, không cứng bụng, giặt máy không phai màu, không bai nhão (jean đứng phom tôn dáng).',
@@ -30,8 +32,10 @@
       name: 'Áo Vest Công Sở T-One Classy',
       category: 'Áo Vest',
       price: 650000,
-      badge: 'BESTSELLER',
-      promo: '650.000đ • Hỗ trợ ghép set cùng Quần vải / Quần jean',
+      oldPrice: 890000,
+      discount: '-27%',
+      badge: 'BESTSELLER -27%',
+      promo: '650.000đ (Giá gốc 890.000đ) • Miễn phí giao hàng toàn quốc',
       colors: ['Be nâu', 'Be chanh', 'Xám', 'Đen', 'Xanh than'],
       sizes: ['S', 'M', 'L'],
       material: 'Chất liệu TR không nhăn, lớp lót lụa mềm mại, đệm vai định hình phom.',
@@ -51,8 +55,10 @@
       name: 'Quần Vải Ống Suông Xếp Ly Công Sở',
       category: 'Quần vải',
       price: 390000,
-      badge: 'MỚI VỀ',
-      promo: '390.000đ • Mix đẹp cùng Áo Vest AV01',
+      oldPrice: 520000,
+      discount: '-25%',
+      badge: 'SALE -25%',
+      promo: '390.000đ (Giá gốc 520.000đ) • Miễn phí giao hàng toàn quốc',
       colors: ['Đen', 'Be'],
       sizes: ['S', 'M', 'L', 'XL'],
       material: 'Vải dày dặn mịn loại 1, đứng form, ít nhăn.',
@@ -65,8 +71,10 @@
       name: 'Áo Sơ Mi Linen Sọc Kẻ',
       category: 'Áo sơ mi',
       price: 390000,
-      badge: 'THIẾT KẾ',
-      promo: '390.000đ • Hỗ trợ ghép set cùng Quần jean QJ01',
+      oldPrice: 520000,
+      discount: '-25%',
+      badge: 'THIẾT KẾ -25%',
+      promo: '390.000đ (Giá gốc 520.000đ) • Miễn phí giao hàng toàn quốc',
       colors: ['Sọc kẻ trắng kem'],
       sizes: ['Freesize (<65kg)'],
       material: 'Linen xước, mềm, mịn, thoáng mát.',
@@ -79,8 +87,10 @@
       name: 'Chân Váy Xoè Tuyết Mưa Lót Lụa',
       category: 'Chân váy',
       price: 290000,
-      badge: 'ƯU ĐÃI',
-      promo: '290.000đ • Dễ phối sơ mi, áo thun & áo vest',
+      oldPrice: 390000,
+      discount: '-26%',
+      badge: 'ƯU ĐÃI -26%',
+      promo: '290.000đ (Giá gốc 390.000đ) • Miễn phí giao hàng toàn quốc',
       colors: ['Đen', 'Xám'],
       sizes: ['XS', 'S', 'M', 'L'],
       material: 'Tuyết mưa không nhăn, có lớp lót lụa.',
@@ -233,7 +243,8 @@
             '<p class="pc-material">' + p.material + '</p>' +
             '<div class="pc-price-row">' +
               '<span class="pc-price">' + fmtMoney(p.price) + '</span>' +
-              '<span class="pc-note">Còn hàng</span>' +
+              '<span class="pc-old-price">' + fmtMoney(p.oldPrice) + '</span>' +
+              '<span class="pc-discount">' + p.discount + '</span>' +
             '</div>' +
             '<div class="pc-actions">' +
               '<button type="button" class="btn btn-outline btn-detail" data-code="' + p.code + '">Chi tiết</button>' +
@@ -286,7 +297,10 @@
     if (!pmProduct) return;
     document.getElementById('pmCode').textContent = pmProduct.code + ' • ' + pmProduct.category;
     document.getElementById('pmTitle').textContent = pmProduct.name;
-    document.getElementById('pmPrice').textContent = fmtMoney(pmProduct.price);
+    document.getElementById('pmPrice').innerHTML =
+      fmtMoney(pmProduct.price) +
+      ' <span class="pc-old-price">' + fmtMoney(pmProduct.oldPrice) + '</span>' +
+      ' <span class="pc-discount">' + pmProduct.discount + '</span>';
     document.getElementById('pmPromo').textContent = pmProduct.promo;
     document.getElementById('pmMaterial').textContent = pmProduct.material;
     document.getElementById('pmDesc').textContent = pmProduct.description;
@@ -404,7 +418,7 @@
         syncVariants();
         showStatus(
           'Đặt hàng thành công!',
-          'Cảm ơn ' + fullName + '!\nShop đã nhận đơn ' + payload.combo + ' và sẽ gọi xác nhận qua số ' + phone + ' sớm nhất.',
+          'Cảm ơn chị ' + fullName + ' đã tin chọn T-One Classy! 💕\nĐơn hàng ' + payload.combo + ' đã được ghi nhận.\nNhân viên shop sẽ liên hệ số ' + phone + ' xác nhận size & màu và giao miễn phí tận nơi cho chị ạ!',
           false
         );
       })
@@ -457,20 +471,27 @@
   var toast = document.getElementById('orderToast');
   if (!toast) return;
   var fakeOrders = [
-    ['Chị Minh Anh (Hà Nội)', 'Quần Jean Cạp Cao QJ01', '2 phút trước'],
-    ['Chị Thu Hương (TP.HCM)', 'Áo Vest Công Sở AV01', '4 phút trước'],
-    ['Chị Lan Phương (Đà Nẵng)', 'Quần Vải Xếp Ly QV01', '5 phút trước'],
-    ['Chị Ngọc Bích (Hải Phòng)', 'Set Sơ Mi SM01 + Jean QJ01', '7 phút trước'],
-    ['Chị Thanh Tâm (Cần Thơ)', 'Chân Váy Tuyết Mưa CV01', '9 phút trước']
+    ['Chị Minh Anh (Hà Nội)', 'Quần Jean Cạp Cao QJ01', '1 phút trước'],
+    ['Chị Thu Hương (TP.HCM)', 'Áo Vest Công Sở AV01', '2 phút trước'],
+    ['Chị Lan Phương (Đà Nẵng)', 'Quần Vải Xếp Ly QV01', '3 phút trước'],
+    ['Chị Ngọc Bích (Hải Phòng)', 'Set Sơ Mi SM01 + Jean QJ01', '4 phút trước'],
+    ['Chị Thanh Tâm (Cần Thơ)', 'Chân Váy Tuyết Mưa CV01', '5 phút trước'],
+    ['Chị Hoàng Yến (Bình Dương)', '2 Quần Jean QJ01 (size M, L)', '6 phút trước'],
+    ['Chị Khánh Linh (Nghệ An)', 'Áo Vest Be Nâu AV01', '7 phút trước'],
+    ['Chị Thùy Dung (Bắc Ninh)', 'Chân Váy Đen CV01', '8 phút trước'],
+    ['Chị Mỹ Duyên (Đồng Nai)', 'Quần Vải Be QV01', '9 phút trước'],
+    ['Chị Phương Thảo (Huế)', 'Áo Sơ Mi Linen SM01', '11 phút trước'],
+    ['Chị Bảo Trân (Quảng Ninh)', 'Set Vest Xám AV01 + Quần Đen', '12 phút trước'],
+    ['Chị Kiều Oanh (Thanh Hóa)', 'Quần Jean QJ01 (size S bé)', '14 phút trước']
   ];
   var idx = 0;
   function showNext() {
     var o = fakeOrders[idx % fakeOrders.length];
-    toast.innerHTML = '<strong>' + o[0] + '</strong> vừa đặt <span>' + o[1] + '</span><small>✓ Đã xác nhận • ' + o[2] + '</small>';
+    toast.innerHTML = '<strong>🛍️ ' + o[0] + '</strong> vừa đặt <span>' + o[1] + '</span><small>✓ Đã xác nhận • ' + o[2] + '</small>';
     toast.classList.add('show');
-    setTimeout(function () { toast.classList.remove('show'); }, 4200);
+    setTimeout(function () { toast.classList.remove('show'); }, 3800);
     idx++;
   }
-  setTimeout(showNext, 3500);
-  setInterval(showNext, 11000);
+  setTimeout(showNext, 1800);
+  setInterval(showNext, 7500);
 })();
