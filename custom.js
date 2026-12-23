@@ -5,7 +5,7 @@
   // CẤU HÌNH GOOGLE SHEETS WEBHOOK
   // Dán URL Web App từ Google Apps Script (xem file google-apps-script.gs)
   // =========================================================================
-  const GOOGLE_SHEET_WEBHOOK_URL = '';
+  const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbygH-mMf1Jk67Dn_3PQkvFL9RrRP4bRjbNFODhK8MMk4PjC2szlNNb86MnXpxdlR4QJ/exec';
 
   // =========================================================================
   // 1. NHẠC NỀN & NÚT BẬT/TẮT NỔI (hỗ trợ cả assets/bg-music.mp3 nếu có)
