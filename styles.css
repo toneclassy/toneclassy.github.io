@@ -1777,3 +1777,17 @@ body {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* Crisp full-width brand banner right under header (no overlay blur) */
+.top-brand-banner {
+  width: 100%;
+  background: #ece3da;
+  overflow: hidden;
+  line-height: 0;
+}
+.top-brand-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
