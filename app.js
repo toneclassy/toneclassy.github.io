@@ -414,6 +414,15 @@
       body: JSON.stringify(payload)
     })
       .then(function () {
+        if (typeof fbq === 'function') {
+          fbq('track', 'Purchase', {
+            currency: 'VND',
+            value: p.price * qty,
+            content_ids: [p.code],
+            content_name: p.name,
+            content_type: 'product'
+          });
+        }
         submitBtn.disabled = false;
         submitBtn.textContent = 'XÁC NHẬN ĐẶT HÀNG';
         document.getElementById('orderForm').reset();
@@ -687,6 +696,15 @@
     if (found) found.qty += 1;
     else bag.push({ key, code, name: p.name, price: p.price, img, color: c, size: s, qty: 1 });
     updateBadges();
+    if (typeof fbq === 'function') {
+      fbq('track', 'AddToCart', {
+        currency: 'VND',
+        value: p.price,
+        content_ids: [p.code],
+        content_name: p.name,
+        content_type: 'product'
+      });
+    }
     if (shouldOpenPopup) {
       openBag();
     } else {
@@ -764,6 +782,14 @@
     btn.disabled = true; btn.textContent = 'ĐANG GỬI ĐƠN...';
     fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
       .then(() => {
+        if (typeof fbq === 'function') {
+          fbq('track', 'Purchase', {
+            currency: 'VND',
+            value: total,
+            content_ids: bag.map((x) => x.code),
+            content_type: 'product'
+          });
+        }
         btn.disabled = false; btn.textContent = 'HOÀN TẤT ĐẶT HÀNG';
         bag = []; renderBag(); e.target.reset(); closeBag();
         document.getElementById('stIcon').textContent = '✅';
@@ -930,6 +956,15 @@
       const el = document.getElementById(id);
       if (el) el.textContent = qty;
     });
+    if (typeof fbq === 'function') {
+      fbq('track', 'AddToCart', {
+        currency: 'VND',
+        value: p.price,
+        content_ids: [p.code],
+        content_name: p.name,
+        content_type: 'product'
+      });
+    }
     modal.classList.remove('open');
     if (openPopup) {
       document.getElementById('bagOpenBtn')?.click();
