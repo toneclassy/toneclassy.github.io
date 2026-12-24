@@ -1791,3 +1791,16 @@ body {
   display: block;
   object-fit: cover;
 }
+
+/* Clean solid/gradient hero background (no blurry photo behind text) */
+.hero {
+  background: linear-gradient(125deg, #fcf8f3 0%, #f5ece1 60%, #eee0d1 100%) !important;
+}
+
+/* Prevent sticky marquee (34px) + header (70px) from covering anchor scroll targets */
+html {
+  scroll-padding-top: 108px;
+}
+section[id], #products, #size-chart, #feedback, #faq, #order {
+  scroll-margin-top: 108px;
+}

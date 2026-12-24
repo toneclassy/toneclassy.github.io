@@ -13,7 +13,7 @@
       price: 450000,
       oldPrice: 590000,
       discount: '-24%',
-      badge: 'FREESHIP -24%',
+      badge: 'FREESHIP',
       promo: '450.000đ (Giá gốc 590.000đ) • Miễn phí giao hàng toàn quốc • Cắt gấu miễn phí',
       colors: ['Xanh than'],
       sizes: ['S bé', 'S', 'M bé', 'M', 'L bé', 'L', 'XL', '2XL'],
@@ -21,10 +21,8 @@
       description: 'Quần jean xanh than cạp cao, ống suông rộng 26–31cm, dài 90–103cm, chỉ may vàng nâu tinh tế, ôm gọn bụng che khuyết điểm bụng dưới tốt, khoá kéo mượt, bảo hành đường may 12 tháng.',
       sizeInfo: 'S bé/S (eo 64–66), M bé/M (eo 71–73), L bé/L (eo 75–77), XL (eo 79–81), 2XL (eo 84–86). Sai số ±1–1.5cm.',
       images: [
-        './media/QJ01/01_mau.jpg',
-        './media/QJ01/02_san-pham.jpg',
-        './media/QJ01/can-chat_01.jpg',
-        './media/QJ01/can-chat_02.jpg'
+        './media/QJ01/1.jpg', './media/QJ01/2.jpg', './media/QJ01/3.jpg', './media/QJ01/4.jpg', './media/QJ01/5.jpg',
+        './media/QJ01/6.jpg', './media/QJ01/7.jpg', './media/QJ01/8.jpg', './media/QJ01/9.jpg', './media/QJ01/10.jpg'
       ]
     },
     {
@@ -34,20 +32,16 @@
       price: 650000,
       oldPrice: 890000,
       discount: '-27%',
-      badge: 'BESTSELLER -27%',
+      badge: 'BESTSELLER',
       promo: '650.000đ (Giá gốc 890.000đ) • Miễn phí giao hàng toàn quốc',
-      colors: ['Be nâu', 'Be chanh', 'Xám', 'Đen', 'Xanh than'],
+      colors: ['Be', 'Trắng', 'Xám', 'Đen', 'Xanh than'],
       sizes: ['S', 'M', 'L'],
       material: 'Chất liệu TR không nhăn, lớp lót lụa mềm mại, đệm vai định hình phom.',
       description: 'Thiết kế cổ ve sắc nét, chiết eo nhẹ nhàng, 1 khuy cài tinh tế, tôn bờ vai cân đối thanh thoát, dễ phối quần âu đi làm hoặc quần jean đi chơi.',
       sizeInfo: 'Size S, M, L (tư vấn theo chiều cao, cân nặng và vòng eo).',
       images: [
-        './media/AV01/01_be-nau.jpg',
-        './media/AV01/02_be-chanh.jpg',
-        './media/AV01/03_xam.jpg',
-        './media/AV01/can-chat_01_xam.jpg',
-        './media/AV01/can-chat_02_trang-kem.jpg',
-        './media/AV01/can-chat_03_be-nau.jpg'
+        './media/AV01/1.jpg', './media/AV01/2.jpg', './media/AV01/3.jpg', './media/AV01/4.jpg', './media/AV01/5.jpg',
+        './media/AV01/6.jpg', './media/AV01/7.jpg', './media/AV01/8.jpg', './media/AV01/9.jpg', './media/AV01/10.jpg'
       ]
     },
     {
@@ -57,14 +51,17 @@
       price: 390000,
       oldPrice: 520000,
       discount: '-25%',
-      badge: 'SALE -25%',
+      badge: 'SALE',
       promo: '390.000đ (Giá gốc 520.000đ) • Miễn phí giao hàng toàn quốc',
       colors: ['Đen', 'Be'],
       sizes: ['S', 'M', 'L', 'XL'],
       material: 'Vải dày dặn mịn loại 1, đứng form, ít nhăn.',
       description: 'Quần vải cạp cao ống suông xếp ly trước tạo ly giữa thẳng tắp, hack dáng công sở, bán lẻ hoặc mix theo set cùng Áo Vest.',
       sizeInfo: 'Size S, M, L, XL (tư vấn theo chiều cao, cân nặng và vòng eo).',
-      images: ['./media/QV01/qv01_01.jpeg']
+      images: [
+        './media/QV01/1.jpg', './media/QV01/2.jpg', './media/QV01/3.jpg', './media/QV01/4.jpg', './media/QV01/5.jpg',
+        './media/QV01/6.jpg', './media/QV01/7.jpg', './media/QV01/8.jpg', './media/QV01/9.jpg', './media/QV01/10.jpg'
+      ]
     },
     {
       code: 'SM01',
@@ -73,14 +70,17 @@
       price: 390000,
       oldPrice: 520000,
       discount: '-25%',
-      badge: 'THIẾT KẾ -25%',
+      badge: 'SALE',
       promo: '390.000đ (Giá gốc 520.000đ) • Miễn phí giao hàng toàn quốc',
       colors: ['Sọc kẻ trắng kem'],
       sizes: ['Freesize (<65kg)'],
       material: 'Linen xước, mềm, mịn, thoáng mát.',
       description: 'Hàng thiết kế, ảnh thật tự chụp, form rộng freesize dưới 65kg. Dài áo 69, dài tay 50, ngang vai sau 55, vòng ngực 123.5cm.',
       sizeInfo: 'Freesize cho khách dưới 65kg.',
-      images: ['./media/SM01/sm01_01.jpg', './media/SM01/sm01_02.jpg']
+      images: [
+        './media/SM01/1.jpg', './media/SM01/2.jpg', './media/SM01/3.jpg', './media/SM01/4.jpg', './media/SM01/5.jpg',
+        './media/SM01/6.jpg', './media/SM01/7.jpg', './media/SM01/8.jpg', './media/SM01/9.jpg', './media/SM01/10.jpg'
+      ]
     },
     {
       code: 'CV01',
@@ -89,14 +89,17 @@
       price: 290000,
       oldPrice: 390000,
       discount: '-26%',
-      badge: 'ƯU ĐÃI -26%',
+      badge: 'SALE',
       promo: '290.000đ (Giá gốc 390.000đ) • Miễn phí giao hàng toàn quốc',
       colors: ['Đen', 'Xám'],
       sizes: ['XS', 'S', 'M', 'L'],
       material: 'Tuyết mưa không nhăn, có lớp lót lụa.',
       description: 'Chân váy xoè dài 72–80cm, che khuyết điểm vòng 2 và vòng 3, dễ mix đồ đi làm và đi chơi.',
       sizeInfo: 'Đủ size XS, S, M, L (tư vấn theo chiều cao, cân nặng và vòng eo).',
-      images: ['./media/CV01/cv01_01.jpeg', './media/CV01/cv01_02.jpeg']
+      images: [
+        './media/CV01/1.jpg', './media/CV01/2.jpg', './media/CV01/3.jpg', './media/CV01/4.jpg', './media/CV01/5.jpg',
+        './media/CV01/6.jpg', './media/CV01/7.jpg', './media/CV01/8.jpg', './media/CV01/9.jpg', './media/CV01/10.jpg'
+      ]
     }
   ];
 
@@ -229,7 +232,8 @@
   // ===== RENDER PRODUCTS =====
   const productGrid = document.getElementById('productGrid');
   function renderProducts(cat) {
-    const list = cat === 'all' ? PRODUCTS : PRODUCTS.filter(function (p) { return p.category === cat; });
+    const visible = PRODUCTS.filter(function (p) { return p.code !== 'CV01'; });
+    const list = cat === 'all' ? visible : visible.filter(function (p) { return p.category === cat; });
     productGrid.innerHTML = list.map(function (p) {
       return (
         '<article class="product-card">' +
@@ -310,7 +314,7 @@
 
     const thumbs = document.getElementById('pmThumbs');
     thumbs.innerHTML = pmProduct.images.map(function (src, i) {
-      return '<img src="' + src + '" alt="Ảnh ' + (i + 1) + '" data-i="' + i + '">';
+      return '<img src="' + src + '" alt="Ảnh ' + (i + 1) + '" data-i="' + i + '" onerror="this.remove()">';
     }).join('');
     thumbs.querySelectorAll('img').forEach(function (img) {
       img.addEventListener('click', function () { updatePmImage(Number(img.dataset.i)); });
@@ -338,7 +342,7 @@
   const fSize = document.getElementById('fSize');
   const fQty = document.getElementById('fQty');
 
-  fProduct.innerHTML = PRODUCTS.map(function (p) {
+  fProduct.innerHTML = PRODUCTS.filter(function (p) { return p.code !== 'CV01'; }).map(function (p) {
     return '<option value="' + p.code + '">' + p.code + ' - ' + p.name + ' (' + fmtMoney(p.price) + ')</option>';
   }).join('');
 
@@ -562,28 +566,31 @@
 
   const HEX_MAP = {
     'Xanh than': '#1f2a44',
-    'Be nâu': '#a88f79',
-    'Be chanh': '#d8cfad',
+    'Be': '#cbb59c',
+    'Trắng': '#f5f5f5',
     'Xám': '#808285',
     'Đen': '#1e1c1c',
-    'Be': '#cbb59c',
     'Sọc kẻ trắng kem': '#e9e2d6'
   };
 
   const IMG_BY_COLOR = {
-    'AV01|Be nâu': './media/AV01/01_be-nau.jpg',
-    'AV01|Be chanh': './media/AV01/02_be-chanh.jpg',
-    'AV01|Xám': './media/AV01/03_xam.jpg',
-    'AV01|Đen': './media/AV01/can-chat_01_xam.jpg',
-    'AV01|Xanh than': './media/AV01/can-chat_03_be-nau.jpg'
+    'AV01|Be': './media/AV01/1.jpg',
+    'AV01|Trắng': './media/AV01/2.jpg',
+    'AV01|Xám': './media/AV01/3.jpg',
+    'AV01|Đen': './media/AV01/4.jpg',
+    'AV01|Xanh than': './media/AV01/5.jpg',
+    'QV01|Đen': './media/QV01/1.jpg',
+    'QV01|Be': './media/QV01/2.jpg',
+    'CV01|Đen': './media/CV01/1.jpg',
+    'CV01|Xám': './media/CV01/2.jpg'
   };
 
   const CATALOG = [
-    { code: 'QJ01', name: 'Quần Jean Cạp Cao Ống Suông', category: 'Quần Jean', price: 450000, old: 590000, disc: '-24%', colors: ['Xanh than'], sizes: ['S bé', 'S', 'M bé', 'M', 'L bé', 'L', 'XL', '2XL'], img: './media/QJ01/01_mau.jpg' },
-    { code: 'AV01', name: 'Áo Vest Công Sở T-One Classy', category: 'Áo Vest', price: 650000, old: 890000, disc: '-27%', colors: ['Be nâu', 'Be chanh', 'Xám', 'Đen', 'Xanh than'], sizes: ['S', 'M', 'L'], img: './media/AV01/01_be-nau.jpg' },
-    { code: 'QV01', name: 'Quần Vải Ống Suông Xếp Ly Công Sở', category: 'Quần vải', price: 390000, old: 520000, disc: '-25%', colors: ['Đen', 'Be'], sizes: ['S', 'M', 'L', 'XL'], img: './media/QV01/qv01_01.jpeg' },
-    { code: 'SM01', name: 'Áo Sơ Mi Linen Sọc Kẻ', category: 'Áo sơ mi', price: 390000, old: 520000, disc: '-25%', colors: ['Sọc kẻ trắng kem'], sizes: ['Freesize (<65kg)'], img: './media/SM01/sm01_01.jpg' },
-    { code: 'CV01', name: 'Chân Váy Xoè Tuyết Mưa Lót Lụa', category: 'Chân váy', price: 290000, old: 390000, disc: '-26%', colors: ['Đen', 'Xám'], sizes: ['XS', 'S', 'M', 'L'], img: './media/CV01/cv01_01.jpeg' }
+    { code: 'QJ01', name: 'Quần Jean Cạp Cao Ống Suông', category: 'Quần Jean', price: 450000, old: 590000, disc: '-24%', colors: ['Xanh than'], sizes: ['S bé', 'S', 'M bé', 'M', 'L bé', 'L', 'XL', '2XL'], img: './media/QJ01/1.jpg' },
+    { code: 'AV01', name: 'Áo Vest Công Sở T-One Classy', category: 'Áo Vest', price: 650000, old: 890000, disc: '-27%', colors: ['Be', 'Trắng', 'Xám', 'Đen', 'Xanh than'], sizes: ['S', 'M', 'L'], img: './media/AV01/1.jpg' },
+    { code: 'QV01', name: 'Quần Vải Ống Suông Xếp Ly Công Sở', category: 'Quần vải', price: 390000, old: 520000, disc: '-25%', colors: ['Đen', 'Be'], sizes: ['S', 'M', 'L', 'XL'], img: './media/QV01/1.jpg' },
+    { code: 'SM01', name: 'Áo Sơ Mi Linen Sọc Kẻ', category: 'Áo sơ mi', price: 390000, old: 520000, disc: '-25%', colors: ['Sọc kẻ trắng kem'], sizes: ['Freesize (<65kg)'], img: './media/SM01/1.jpg' },
+    { code: 'CV01', name: 'Chân Váy Xoè Tuyết Mưa Lót Lụa', category: 'Chân váy', price: 290000, old: 390000, disc: '-26%', colors: ['Đen', 'Xám'], sizes: ['XS', 'S', 'M', 'L'], img: './media/CV01/1.jpg' }
   ];
 
   const fmtVnd = (n) => Number(n || 0).toLocaleString('vi-VN') + 'đ';
@@ -744,13 +751,19 @@
     wrap.querySelectorAll('.b-qty button').forEach((b) => {
       b.addEventListener('click', () => {
         const it = bag[Number(b.dataset.i)];
+        if (!it) return;
         it.qty += Number(b.dataset.d);
         if (it.qty <= 0) bag.splice(Number(b.dataset.i), 1);
+        updateBadges();
         renderBag();
       });
     });
     wrap.querySelectorAll('.b-del').forEach((b) => {
-      b.addEventListener('click', () => { bag.splice(Number(b.dataset.i), 1); renderBag(); });
+      b.addEventListener('click', () => {
+        bag.splice(Number(b.dataset.i), 1);
+        updateBadges();
+        renderBag();
+      });
     });
   }
 
@@ -897,11 +910,11 @@
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycbygH-mMf1Jk67Dn_3PQkvFL9RrRP4bRjbNFODhK8MMk4PjC2szlNNb86MnXpxdlR4QJ/exec';
 
   const CATALOG = [
-    { code: 'QJ01', name: 'Quần Jean Cạp Cao Ống Suông', price: 450000, colors: ['Xanh than'], sizes: ['S bé', 'S', 'M bé', 'M', 'L bé', 'L', 'XL', '2XL'], img: './media/QJ01/01_mau.jpg' },
-    { code: 'AV01', name: 'Áo Vest Công Sở T-One Classy', price: 650000, colors: ['Be nâu', 'Be chanh', 'Xám', 'Đen', 'Xanh than'], sizes: ['S', 'M', 'L'], img: './media/AV01/01_be-nau.jpg' },
-    { code: 'QV01', name: 'Quần Vải Ống Suông Xếp Ly Công Sở', price: 390000, colors: ['Đen', 'Be'], sizes: ['S', 'M', 'L', 'XL'], img: './media/QV01/qv01_01.jpeg' },
-    { code: 'SM01', name: 'Áo Sơ Mi Linen Sọc Kẻ', price: 390000, colors: ['Sọc kẻ trắng kem'], sizes: ['Freesize (<65kg)'], img: './media/SM01/sm01_01.jpg' },
-    { code: 'CV01', name: 'Chân Váy Xoè Tuyết Mưa Lót Lụa', price: 290000, colors: ['Đen', 'Xám'], sizes: ['XS', 'S', 'M', 'L'], img: './media/CV01/cv01_01.jpeg' }
+    { code: 'QJ01', name: 'Quần Jean Cạp Cao Ống Suông', price: 450000, colors: ['Xanh than'], sizes: ['S bé', 'S', 'M bé', 'M', 'L bé', 'L', 'XL', '2XL'], img: './media/QJ01/1.jpg' },
+    { code: 'AV01', name: 'Áo Vest Công Sở T-One Classy', price: 650000, colors: ['Be', 'Trắng', 'Xám', 'Đen', 'Xanh than'], sizes: ['S', 'M', 'L'], img: './media/AV01/1.jpg' },
+    { code: 'QV01', name: 'Quần Vải Ống Suông Xếp Ly Công Sở', price: 390000, colors: ['Đen', 'Be'], sizes: ['S', 'M', 'L', 'XL'], img: './media/QV01/1.jpg' },
+    { code: 'SM01', name: 'Áo Sơ Mi Linen Sọc Kẻ', price: 390000, colors: ['Sọc kẻ trắng kem'], sizes: ['Freesize (<65kg)'], img: './media/SM01/1.jpg' },
+    { code: 'CV01', name: 'Chân Váy Xoè Tuyết Mưa Lót Lụa', price: 290000, colors: ['Đen', 'Xám'], sizes: ['XS', 'S', 'M', 'L'], img: './media/CV01/1.jpg' }
   ];
 
   let activeCode = '';
@@ -985,3 +998,11 @@
     clone.addEventListener('click', () => addSelected(true));
   }
 })();
+
+// Smooth scroll to very top when clicking logo or any #top link
+document.querySelectorAll('a[href="#top"]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
