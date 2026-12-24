@@ -1729,3 +1729,51 @@ body {
   font-size: 18px !important;
   opacity: 1 !important;
 }
+
+/* Fix #productModal horizontal overflow on mobile (caused by .pm-thumbs flex track) */
+.product-modal-card {
+  overflow-x: hidden !important;
+  box-sizing: border-box;
+}
+.pm-grid,
+.pm-grid > *,
+.pm-gallery,
+.pm-info {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+.pm-thumbs {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+.pm-info h3,
+.pm-promo,
+.pm-block p {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.pm-actions-row .btn {
+  width: 100% !important;
+  box-sizing: border-box;
+  white-space: normal !important;
+}
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: 12px !important;
+  }
+  .product-modal-card {
+    width: 100% !important;
+    max-width: calc(100vw - 24px) !important;
+    padding: 18px 16px !important;
+    max-height: 90vh !important;
+  }
+  .pm-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
+  .pm-actions-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
