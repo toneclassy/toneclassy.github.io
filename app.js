@@ -695,6 +695,7 @@
   }
 
   function renderBag() {
+    try { bag = JSON.parse(localStorage.getItem('tc_hybrid_bag') || '[]'); } catch (_) {}
     updateBadges();
     const wrap = document.getElementById('bagItemsWrap');
     if (!bag.length) {
