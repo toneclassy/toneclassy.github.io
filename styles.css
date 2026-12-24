@@ -1797,10 +1797,10 @@ body {
   background: linear-gradient(125deg, #fcf8f3 0%, #f5ece1 60%, #eee0d1 100%) !important;
 }
 
-/* Prevent sticky marquee (34px) + header (70px) from covering anchor scroll targets */
+/* Offset anchor scrolls by exact sticky marquee (34px) + header (70px) height */
 html {
-  scroll-padding-top: 108px;
+  scroll-padding-top: 104px;
 }
 section[id], #products, #size-chart, #feedback, #faq, #order {
-  scroll-margin-top: 108px;
+  scroll-margin-top: 0;
 }
