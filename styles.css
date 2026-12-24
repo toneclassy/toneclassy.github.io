@@ -1709,3 +1709,23 @@ body {
   border-color: var(--burgundy) !important;
   padding-left: 24px !important;
 }
+
+/* Use clean lining sans-serif numerals instead of Cormorant old-style figures */
+.hero-stats strong,
+.step-num,
+.sb-brand,
+#drawerBagCount,
+#bagCount,
+.countdown b,
+.rating-score strong {
+  font-family: var(--font-sans) !important;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.hero-stats strong {
+  font-size: 26px !important;
+  margin-bottom: 4px;
+}
+#drawerBagCount {
+  font-size: 18px !important;
+  opacity: 1 !important;
+}
