@@ -1,8 +1,28 @@
 (function () {
   'use strict';
 
-  // Google Sheets Web App URL (tab KHÁCH ONL trong Bảng AI)
+  // Google Sheets Web App URL (tab KHÁCH ONL & THỐNG KÊ LP trong Bảng AI)
   const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbygH-mMf1Jk67Dn_3PQkvFL9RrRP4bRjbNFODhK8MMk4PjC2szlNNb86MnXpxdlR4QJ/exec';
+
+  function trackLpEvent(eventName) {
+    try {
+      if (!eventName) return;
+      if (/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) return;
+      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          type: 'track',
+          event: eventName,
+          page_url: location.href
+        }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  window.trackLpEvent = trackLpEvent;
+  trackLpEvent('PageView');
 
   // Dữ liệu sản phẩm đồng bộ từ tab "Sản phẩm" (Google Sheets) & ảnh từ media/T-One-Classy
   const PRODUCTS = [
@@ -418,6 +438,7 @@
       body: JSON.stringify(payload)
     })
       .then(function () {
+        trackLpEvent('Purchase');
         if (typeof fbq === 'function') {
           fbq('track', 'Purchase', {
             currency: 'VND',
@@ -703,6 +724,7 @@
     if (found) found.qty += 1;
     else bag.push({ key, code, name: p.name, price: p.price, img, color: c, size: s, qty: 1 });
     updateBadges();
+    trackLpEvent('AddToCart');
     if (typeof fbq === 'function') {
       fbq('track', 'AddToCart', {
         currency: 'VND',
@@ -795,6 +817,7 @@
     btn.disabled = true; btn.textContent = 'ĐANG GỬI ĐƠN...';
     fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
       .then(() => {
+        trackLpEvent('Purchase');
         if (typeof fbq === 'function') {
           fbq('track', 'Purchase', {
             currency: 'VND',
@@ -969,6 +992,7 @@
       const el = document.getElementById(id);
       if (el) el.textContent = qty;
     });
+    trackLpEvent('AddToCart');
     if (typeof fbq === 'function') {
       fbq('track', 'AddToCart', {
         currency: 'VND',
