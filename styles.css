@@ -1804,3 +1804,11 @@ html {
 section[id], #products, #size-chart, #feedback, #faq, #order {
   scroll-margin-top: 0;
 }
+
+/* Balanced 4-col grid for 4 size charts on desktop, 2-col on tablet */
+@media (min-width: 1024px) {
+  .size-grid { grid-template-columns: repeat(4, 1fr) !important; }
+}
+@media (min-width: 601px) and (max-width: 1023px) {
+  .size-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
